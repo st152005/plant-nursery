@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+width:50%;
+}
+
+th,td{
+border:1px solid gray;
+padding:10px;
+}
+
+button{
+padding:8px 12px;
+border:none;
+cursor:pointer;
+border-radius:5px;
+}
+
+.remove-btn{
+background:red;
+color:white;
+}
+
+.order-btn{
+background:#25D366;
+color:white;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🛒 Your Shopping Cart</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>Plant</th>
+<th>Price</th>
+<th>Remove</th>
+</tr>
+</thead>
+
+<tbody id="cartItems"></tbody>
+
+</table>
+
+<h2 id="total"></h2>
+
+<button class="order-btn" onclick="sendOrder()">Confirm Order via WhatsApp</button>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let table = document.getElementById("cartItems");
+
+let total = 0;
+
+cart.forEach((item,index)=>{
+
+total += item.price;
+
+table.innerHTML += `
+<tr>
+<td>${item.name}</td>
+<td>$${item.price}</td>
+<td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+</tr>
+`;
+
+});
+
+document.getElementById("total").innerText = "Total: $" + total;
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+location.reload();
+
+}
+
+/* WhatsApp Order Function */
+
+function sendOrder(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+if(cart.length === 0){
+alert("Your cart is empty!");
+return;
+}
+
+let message = "Hello, I want to order these plants:%0A";
+
+let total = 0;
+
+cart.forEach(item => {
+message += "- " + item.name + " ($" + item.price + ")%0A";
+total += item.price;
+});
+
+message += "%0ATotal Price: $" + total;
+
+let phone = "6369605816";
+
+let url = "https://wa.me/" + 6369605816 + "?text=" + message;
+
+window.open(url,"_blank");
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS Galaxy Plants Shop</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#f3f7f2;
+}
+
+/* HEADER */
+
+header{
+background:#2e7d32;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+header h1{
+margin:0;
+}
+
+.cart-link{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* SEARCH */
+
+.search{
+text-align:center;
+margin:20px;
+}
+
+.search input{
+padding:10px;
+width:250px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+/* GRID */
+
+.plant-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:40px;
+max-width:1200px;
+margin:auto;
+}
+
+/* CARD */
+
+.plant{
+background:white;
+border-radius:12px;
+overflow:hidden;
+text-align:center;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.plant:hover{
+transform:translateY(-5px);
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.plant img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.plant h2{
+margin:10px 0;
+}
+
+.plant p{
+font-weight:bold;
+color:#2e7d32;
+}
+
+/* BUTTON */
+
+.plant button{
+background:#ff9800;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:6px;
+margin-bottom:15px;
+cursor:pointer;
+}
+
+.plant button:hover{
+background:#e68900;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🌿 SS Galaxy Plants Shop</h1>
+<a href="cart.html" class="cart-link">🛒 Cart (<span id="cartCount">0</span>)</a>
+</header>
+
+<div class="search">
+<input type="text" id="search" placeholder="Search plants..." onkeyup="searchPlant()">
+</div>
+
+<section class="plant-list">
+
+<div class="plant" data-name="Rose">
+<img src="rose.jpg">
+<h2>Rose</h2>
+<p>$200</p>
+<button onclick="addToCart('Rose',200)">Add to Cart</button>
+</div>
+
+<div class="plant" data-name="Spider Plant">
+<img src="spider plant.webp">
+<h2>Spider Plant</h2>
+<p>$130</p>
+<button onclick="addToCart('Spider Plant',130)">Add to Cart</button>
+</div>
+
+<div class="plant" data-name="Snake Plant">
+<img src="snake plant.jpg">
+<h2>Snake Plant</h2>
+<p>$150</p>
+<button onclick="addToCart('Snake Plant',150)">Add to Cart</button>
+</div>
+
+<div class="plant" data-name="Aloe Vera">
+<img src="aloe_vera_.jpg">
+<h2>Aloe Vera</h2>
+<p>$120</p>
+<button onclick="addToCart('Aloe Vera',120)">Add to Cart</button>
+</div>
+
+<div class="plant" data-name="Money Plant">
+<img src="money_plant.jpg">
+<h2>Money Plant</h2>
+<p>$160</p>
+<button onclick="addToCart('Money Plant',160)">Add to Cart</button>
+</div>
+
+</section>
+
+<footer>
+<a href="My project.html">
+<button>⬅ Back</button>
+</a>
+</footer>
+
+<script>
+
+/* SEARCH */
+
+function searchPlant(){
+
+let input=document.getElementById("search").value.toLowerCase();
+let plants=document.querySelectorAll(".plant");
+
+plants.forEach(p=>{
+let name=p.dataset.name.toLowerCase();
+p.style.display=name.includes(input) ? "block":"none";
+});
+
+}
+
+/* ADD TO CART */
+
+function addToCart(name,price){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({name,price});
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+updateCartCount();
+
+alert(name + " added to cart");
+
+}
+
+/* CART COUNT */
+
+function updateCartCount(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+document.getElementById("cartCount").innerText = cart.length;
+
+}
+
+updateCartCount();
+
+</script>
+
+</body>
+</html>

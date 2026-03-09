@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - SS Galaxy Plants</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#2e7d32,#81c784);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* contact card */
+
+.contact-container{
+    background:white;
+    padding:40px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.contact-container h3{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* inputs */
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
+}
+
+/* button */
+
+button{
+    width:100%;
+    padding:10px;
+    background:#4CAF50;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2e7d32;
+}
+
+.footer{
+    text-align:center;
+    margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="contact-container">
+
+<h3>📞 Contact Us</h3>
+
+<form onsubmit="sendMessage(event)">
+
+<label>Name</label>
+<input type="text" id="name" required>
+
+<label>Email</label>
+<input type="email" id="email" required>
+
+<label>Message</label>
+<textarea id="message" rows="4" required></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+<div class="footer">
+<a href="My project.html">⬅ Back</a>
+</div>
+
+</div>
+
+<script>
+
+function sendMessage(e){
+
+e.preventDefault();
+
+alert("Message sent successfully! 🌿");
+
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+document.getElementById("message").value="";
+
+}
+
+</script>
+
+</body>
+</html>
